@@ -198,23 +198,6 @@ An example template is included in `.env.example`.
 
 For Gmail, an App Password should be used rather than a normal account password.
 
-## What makes the project "AI"
-
-The anomaly detection itself is statistical, not AI.
-
-That distinction is important.
-
-The current version uses a transparent rules layer to translate anomalies into business language. This is deliberate because it keeps the project reproducible and easy to audit.
-
-A natural next step is to connect the flagged anomalies to a large language model so the system can reason across several KPIs together and create a more flexible executive summary.
-
-For example, instead of treating revenue, traffic and conversion as three separate alerts, an LLM layer could produce:
-
-> Traffic increased sharply but conversion fell at the same time. The extra volume did not translate into proportional sales, which may point to weaker campaign traffic quality.
-
-The statistical engine would still decide **what is unusual**. The AI layer would help explain **what the combination of signals may mean**.
-
-This separation keeps the system more trustworthy.
 
 ## Excel workbook
 
