@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+alert_history.csv
+.DS_Store
