@@ -1,4 +1,4 @@
-# AI Anomaly Agent for Business KPI Monitoring
+# Business KPI Anomaly Detection & Alerting Agent
 
 An end-to-end analytics automation project that reads business data from Excel, detects unusual KPI movements, explains what changed in plain English, logs the incident and can send an email alert to a stakeholder.
 
