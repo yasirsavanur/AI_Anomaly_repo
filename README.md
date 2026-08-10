@@ -4,7 +4,7 @@ An end-to-end analytics automation project that reads business data from Excel, 
 
 The aim is simple: instead of waiting for a manager to open a spreadsheet and notice that something looks wrong, the system checks the data automatically and surfaces the issue first.
 
-![AI Anomaly Agent dashboard](images/ai-anomaly-agent-thumbnail.png)
+![KPI anomaly monitoring dashboard](images/kpi-anomaly-agent-thumbnail.png)
 
 ## Why I built this
 
@@ -112,9 +112,7 @@ The current threshold is:
 | 2.5 to 2.99 | High anomaly |
 | 3.0 or above | Critical anomaly |
 
-I chose a simple statistical method deliberately.
-
-The goal of the project is not to use a complicated model for the sake of it. The detection logic should be easy to explain, inspect and challenge. In a real business environment that matters because stakeholders need to understand why an alert was triggered.
+I chose a simple statistical method deliberately. The detection logic is easy to explain, inspect and challenge, which matters in a business environment where stakeholders need to understand why an alert was triggered.
 
 ## Day 1: Data and metric monitoring
 
@@ -173,9 +171,7 @@ The Python script:
 7. writes triggered alerts to `alert_history.csv`
 8. sends an email if at least one anomaly is detected
 
-If no anomaly is found, no email is sent.
-
-That avoids sending unnecessary alerts every day.
+If no anomaly is found, no email is sent. That avoids sending unnecessary alerts every day.
 
 ## Email alerting
 
@@ -198,7 +194,6 @@ An example template is included in `.env.example`.
 
 For Gmail, an App Password should be used rather than a normal account password.
 
-
 ## Excel workbook
 
 The workbook contains the following sheets:
@@ -209,9 +204,7 @@ The synthetic daily source dataset.
 
 ### `Anomaly_Monitor`
 
-The monitoring engine.
-
-It contains:
+The monitoring engine. It contains:
 
 - current KPI value
 - 7-day average
@@ -268,17 +261,17 @@ whether the movement is expected.
 ## Project structure
 
 ```text
-AI_Anomaly_Agent/
+Business_KPI_Anomaly_Detection_Alerting_Agent/
 |
-|-- AI_Anomaly_Agent_Portfolio_Project.xlsx
-|-- ai_anomaly_agent.py
+|-- Business_KPI_Anomaly_Detection_Alerting_Agent.xlsx
+|-- business_kpi_anomaly_agent.py
 |-- requirements.txt
 |-- .env.example
 |-- sample_alert_history.csv
 |-- README.md
 |
 `-- images/
-    |-- ai-anomaly-agent-thumbnail.png
+    |-- kpi-anomaly-agent-thumbnail.png
     `-- dashboard-preview.png
 ```
 
@@ -287,8 +280,8 @@ AI_Anomaly_Agent/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/yasirsavanur/AI_Anomaly_Agent.git
-cd AI_Anomaly_Agent
+git clone https://github.com/yasirsavanur/Business_KPI_Anomaly_Detection_Alerting_Agent.git
+cd Business_KPI_Anomaly_Detection_Alerting_Agent
 ```
 
 ### 2. Create a virtual environment
@@ -318,7 +311,7 @@ pip install -r requirements.txt
 The script can be run without adding email credentials.
 
 ```bash
-python ai_anomaly_agent.py
+python business_kpi_anomaly_agent.py
 ```
 
 If the latest date contains an anomaly, the result is printed in the terminal and written to the alert log.
@@ -332,7 +325,7 @@ Set the values from `.env.example` as environment variables.
 Then run:
 
 ```bash
-python ai_anomaly_agent.py
+python business_kpi_anomaly_agent.py
 ```
 
 If an anomaly is detected and the SMTP settings are valid, the email will be sent.
@@ -354,7 +347,7 @@ A simple production setup could run the script once every morning after the dail
 
 ## Skills demonstrated
 
-This project combines several areas that commonly appear in data analyst work:
+This project combines several areas that commonly appear in data analyst work.
 
 **Data handling**
 
@@ -369,7 +362,7 @@ This project combines several areas that commonly appear in data analyst work:
 - baseline modelling
 - standard deviation
 - z-scores
-- anomaly detection
+- statistical anomaly detection
 - percentage variance analysis
 
 **Automation**
@@ -414,9 +407,7 @@ This is a portfolio project, so there are several areas I would change before us
 
 ### A fixed 7-day baseline is not suitable for every metric
 
-Some businesses have strong weekly, monthly or seasonal patterns.
-
-A production model could compare Monday with previous Mondays or use a longer seasonal baseline.
+Some businesses have strong weekly, monthly or seasonal patterns. A production model could compare Monday with previous Mondays or use a longer seasonal baseline.
 
 ### Z-scores assume reasonably stable behaviour
 
@@ -432,9 +423,7 @@ Possible alternatives include:
 
 ### Correlated anomalies are handled separately
 
-The current system checks each KPI independently.
-
-A more advanced version could detect relationships between metrics and explain combined patterns.
+The current system checks each KPI independently. A more advanced version could detect relationships between metrics and explain combined patterns.
 
 ### Email is only one alert channel
 
@@ -449,15 +438,14 @@ A production version could also send alerts to:
 
 The main improvements I would make are:
 
-1. add an LLM interpretation layer for multi-KPI summaries
-2. introduce day-of-week seasonality
-3. allow different thresholds for different KPIs
-4. add configurable alert suppression to reduce repeated warnings
-5. log alerts to SQL rather than CSV
-6. send alerts to Teams or Slack
-7. deploy the monitoring job to the cloud
-8. add tests for the anomaly rules
-9. add a configuration file so business users can change thresholds without editing Python
+1. introduce day-of-week seasonality
+2. allow different thresholds for different KPIs
+3. add configurable alert suppression to reduce repeated warnings
+4. log alerts to SQL rather than CSV
+5. send alerts to Teams or Slack
+6. deploy the monitoring job to the cloud
+7. add tests for the anomaly rules
+8. add a configuration file so business users can change thresholds without editing Python
 
 ## What I would explain in an interview
 
@@ -469,9 +457,7 @@ I used a transparent 7-day z-score method because it is easy to validate and exp
 
 The important design choice was separating detection from interpretation.
 
-The statistical layer decides whether the number is unusual. The explanation layer then turns that result into something useful to a stakeholder.
-
-That makes it easier to audit the system and also gives a clear place to add an LLM later without allowing the LLM to decide whether an anomaly exists.
+The statistical layer decides whether the number is unusual. The explanation layer then turns that result into something useful to a stakeholder. This keeps the workflow easy to audit and explain.
 
 ## Author
 
